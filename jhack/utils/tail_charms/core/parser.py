@@ -37,7 +37,7 @@ class LogLineParser:
     )
     event_replayed_jhack = re.compile(base_pattern + jhack_replay_evt_suffix)
 
-    event_repr = r"<(?P<event_cls>\S+) via (?P<charm_name>\S+)/on/(?P<event>\S+)\[(?P<n>\d+)\]>\."
+    event_repr = r"<(?P<event_cls>\S+)(?: .+?)?? via (?P<charm_name>\S+)/on/(?P<event>\S+)\[(?P<n>\d+)\]>(?: \(\d+ of \d+ in queue\))?\."
     defer_suffix = "Deferring " + event_repr
     event_deferred = re.compile(base_pattern + defer_suffix)
     event_deferred_from_relation = re.compile(base_relation_pattern + defer_suffix)
